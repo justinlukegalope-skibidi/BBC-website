@@ -1,0 +1,187 @@
+/* Lutong Bahay Kitchen - external stylesheet */
+:root {
+  --ink: #2b2118;
+  --bg: #fffaf3;
+  --brand: #8a3b12;      /* dark orange-brown, white text contrast ~7:1 */
+  --brand-dark: #5e2709;
+  --accent: #fde3c3;
+  --band: #f6e7d2;
+  --white: #ffffff;
+  --max: 1100px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+h1, h2, h3, h4 { line-height: 1.2; color: var(--brand-dark); }
+h2 { font-size: 1.75rem; margin-top: 0; }
+h3 { font-size: 1.35rem; margin-top: 2rem; }
+h4 { font-size: 1.1rem; margin: 0 0 .25rem; }
+
+a { color: var(--brand); }
+a:hover { color: var(--brand-dark); }
+
+/* Keyboard focus: visible on every interactive element */
+a:focus-visible, .button:focus-visible {
+  outline: 3px solid #0b57d0;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--white);
+  color: var(--ink);
+  padding: .75rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus { left: 0; }
+
+/* Header and navigation */
+.site-header {
+  background: var(--brand);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding-top: .75rem;
+  padding-bottom: .75rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  color: var(--white);
+  font-weight: bold;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 5px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 10px;
+}
+.nav-list a {
+  display: block;
+  padding: .5rem .75rem;
+  color: var(--white);
+  text-decoration: none;
+  border-radius: 4px;
+}
+.nav-list a:hover { background: var(--brand-dark); }
+.site-header a:focus-visible { outline-color: var(--white); }
+
+/* Hero */
+.hero { background: var(--accent); }
+.hero-image { width: 100%; max-height: 420px; object-fit: cover; border-radius: 12px; }
+.brand img { border-radius: 6px; }
+.hero-inner {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+.hero h1 { font-size: 2rem; margin: 0 0 .75rem; }
+
+.button {
+  display: inline-block;
+  background: var(--brand);
+  color: var(--white);
+  padding: .75rem 1.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+.button:hover { background: var(--brand-dark); color: var(--white); }
+
+/* Menu cards: flexible grid, no fixed widths */
+.section-intro { font-style: italic; }
+.card-grid {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: var(--white);
+  border: 1px solid #e2cfb6;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 100%;
+}
+.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.card-body { padding: 1rem; }
+.card-body p { margin: 0 0 .5rem; }
+.price { font-weight: bold; color: var(--brand-dark); }
+
+/* How to order */
+.band { background: var(--band); }
+.steps { padding-left: 1.5rem; }
+.steps li { margin-bottom: .5rem; }
+.note { font-weight: bold; }
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  margin-top: 1rem;
+}
+caption { text-align: left; font-weight: bold; padding-bottom: .5rem; }
+th, td { border: 1px solid #cdb79a; padding: .6rem; text-align: left; }
+thead th { background: var(--brand); color: var(--white); }
+tbody th { background: var(--accent); }
+
+/* Footer */
+.site-footer { background: var(--brand-dark); color: var(--white); margin-top: 2rem; }
+.site-footer h2 { color: var(--white); }
+.site-footer a { color: #ffe9cc; }
+.site-footer a:focus-visible { outline-color: var(--white); }
+address { font-style: normal; }
+.small { font-size: .9rem; }
+
+/* Media query: wide layout, breakpoint at 768px */
+@media (min-width: 768px) {
+  .header-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .hero-inner { grid-template-columns: 1.1fr 1fr; }
+  .hero h1 { font-size: 2.75rem; }
+  .container { padding: 2.5rem 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
